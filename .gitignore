@@ -1,0 +1,16 @@
+build/
+out/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+CMakeSettings.json
+docs/
+tools/
+build.bat
+.cache/
