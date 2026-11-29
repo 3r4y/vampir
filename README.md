@@ -15,10 +15,14 @@ Write-up with the reversing behind it:
 Boxes from `AActor::GetActorBounds`, names, distance, and skeletons from
 `GetBoneTransform` per bone.
 
+<video src="https://github.com/3r4y/vampir/raw/main/media/esp.mp4" controls muted loop></video>
+
 ![esp](media/esp.webp)
 
 A full costume set written into the matching `UNnModularPartsComponent`
 slots, materials carried across, restorable.
+
+<video src="https://github.com/3r4y/vampir/raw/main/media/costume.mp4" controls muted loop></video>
 
 ![skin menu](media/skin-menu.webp)
 ![costume applied](media/costume.webp)
@@ -27,10 +31,9 @@ slots, materials carried across, restorable.
 `AnimBlueprintGeneratedClass` attached so it animates instead of holding its
 bind pose.
 
-![mount](media/mount.webp)
+<video src="https://github.com/3r4y/vampir/raw/main/media/mount.mp4" controls muted loop></video>
 
-Clips of all three are in the
-[write-up](https://3r4y.github.io/posts/vampirreverseengineering/).
+![mount](media/mount.webp)
 
 ## Build
 
