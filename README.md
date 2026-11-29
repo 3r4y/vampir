@@ -12,25 +12,23 @@ Write-up with the reversing behind it:
 
 ## Demos
 
-Screenshots link to the raw clips. They also play inline in the
-[write-up](https://3r4y.github.io/posts/vampirreverseengineering/).
-
 Boxes from `AActor::GetActorBounds`, names, distance, and skeletons from
 `GetBoneTransform` per bone.
 
-[![esp](media/esp.webp)](media/esp.mp4)
+[![esp](media/esp-clip.webp)](media/esp.mp4)
 
 A full costume set written into the matching `UNnModularPartsComponent`
 slots, materials carried across, restorable.
 
-[![skin menu](media/skin-menu.webp)](media/costume.mp4)
-[![costume applied](media/costume.webp)](media/costume.mp4)
+[![costume swap](media/costume-clip.webp)](media/costume.mp4)
 
 `ACHARACTER::Mesh` replaced on the vehicle actor, with the matching
 `AnimBlueprintGeneratedClass` attached so it animates instead of holding its
 bind pose.
 
-[![mount](media/mount.webp)](media/mount.mp4)
+[![mount swap](media/mount-clip.webp)](media/mount.mp4)
+
+Each one links to the full clip.
 
 ## Build
 
