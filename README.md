@@ -12,43 +12,32 @@ Write-up with the reversing behind it:
 
 ## Demos
 
+Images link to the clips.
+
 Boxes from `AActor::GetActorBounds`, names, distance, and skeletons from
 `GetBoneTransform` per bone.
 
-<video src="https://github.com/3r4y/vampir/raw/main/media/esp.mp4" controls muted loop></video>
-
-![esp](media/esp.webp)
+[![esp](media/esp.webp)](media/esp.mp4)
 
 A full costume set written into the matching `UNnModularPartsComponent`
 slots, materials carried across, restorable.
 
-<video src="https://github.com/3r4y/vampir/raw/main/media/costume.mp4" controls muted loop></video>
-
-![skin menu](media/skin-menu.webp)
-![costume applied](media/costume.webp)
+[![skin menu](media/skin-menu.webp)](media/costume.mp4)
+[![costume applied](media/costume.webp)](media/costume.mp4)
 
 `ACHARACTER::Mesh` replaced on the vehicle actor, with the matching
 `AnimBlueprintGeneratedClass` attached so it animates instead of holding its
 bind pose.
 
-<video src="https://github.com/3r4y/vampir/raw/main/media/mount.mp4" controls muted loop></video>
-
-![mount](media/mount.webp)
+[![mount](media/mount.webp)](media/mount.mp4)
 
 ## Build
 
 ```
 git clone --recursive https://github.com/3r4y/vampir
-set VAMPIR_SDK_DIR=<your Dumper-7 CppSDK directory>
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DVAMPIR_SDK_DIR=<Dumper-7 CppSDK>
 cmake --build build
 ```
-
-Produces `build/vampir.dll`. MSVC x64, C++20, ImGui and a generated SDK are
-the only dependencies. `VAMPIR_SDK_DIR` has to point at a Dumper-7 `CppSDK`
-directory; the generated sources give direct member calls whose wrappers set
-`FUNC_Native` around `ProcessEvent`, which a hand-written param struct does
-not.
 
 ## Layout
 
@@ -59,11 +48,6 @@ src/feature   camera basis, esp, bones, skin changer, SEH guard
 src/render    overlay window, ImGui setup, theme, widgets, menu
 src/tool      object and name dumps
 ```
-
-The overlay is a layered click-through window with its own D3D11 device
-rather than a swapchain hook. The client renders with D3D12, where a correct
-`Present` hook has to wait on the frame fence before an allocator can be
-reset.
 
 ## Offsets
 
