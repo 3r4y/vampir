@@ -12,7 +12,8 @@ Write-up with the reversing behind it:
 
 ## Demos
 
-Images link to the clips.
+Screenshots link to the raw clips. They also play inline in the
+[write-up](https://3r4y.github.io/posts/vampirreverseengineering/).
 
 Boxes from `AActor::GetActorBounds`, names, distance, and skeletons from
 `GetBoneTransform` per bone.
